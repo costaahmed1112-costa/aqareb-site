@@ -31,6 +31,9 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--accent);color:#fff}
 
 header{border-bottom:1px solid var(--line2)}
+.ann{background:#141110;border-bottom:1px solid var(--line2);text-align:center;padding:11px 16px;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:#9A9083}
+.ann .dot{padding:0 9px;color:#5E574D}
+@media(max-width:520px){.ann{font-size:8px;letter-spacing:.16em;padding:10px 14px;line-height:1.7}}
 .hd{display:flex;align-items:center;justify-content:space-between;height:62px}
 .wm{font-size:12px;letter-spacing:.42em;text-transform:uppercase}
 .hd .rt{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
@@ -47,9 +50,9 @@ h1 em{font-style:normal;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 42px;background:var(--ink);color:#0B0A09;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;border:0;cursor:pointer;transition:background .18s ease}
 .btn:hover{background:#fff}
 
-.plate{border:1px solid var(--line);background:linear-gradient(180deg,#131110,#0D0C0B);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
-.plate i{font-style:normal;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#6B6357}
-.plate b{font-weight:400;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#514B42}
+.plate{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#131110,#0D0C0B);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
+.pill{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(239,231,218,.05);font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:#8F877B}
+.pill i{width:4px;height:4px;border-radius:50%;background:#7C7364;display:block;font-style:normal}
 .hero-plate{margin:0 0 4px;aspect-ratio:4/5}
 @media(min-width:820px){.hero-plate{aspect-ratio:16/7}}
 
@@ -65,10 +68,11 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4.6vw,44px);lin
 .piece .plate{aspect-ratio:4/5;margin-bottom:22px}
 .piece h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.2;margin:0 0 8px}
 .piece p{margin:0 0 16px;color:var(--ink2);font-size:13.5px;line-height:1.7}
-.price{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
-.price b{font-weight:400;color:#9A9083}
-.pick{display:inline-block;margin-top:18px;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:4px;cursor:pointer;transition:border-color .18s}
-.pick:hover{border-color:var(--ink)}
+.price{display:flex;flex-direction:column;gap:5px;margin-bottom:2px}
+.price b{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.01em;color:var(--ink)}
+.price span{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.pick{display:block;width:100%;margin-top:18px;height:44px;line-height:42px;text-align:center;border:1px solid var(--line);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.pick:hover{background:var(--ink);color:#0B0A09;border-color:var(--ink)}
 
 .steps{display:grid;gap:30px;margin-top:44px}
 @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr);gap:24px;margin-top:52px}}
@@ -97,6 +101,29 @@ select option{background:#141210;color:#EFE7DA}
 .submit{width:100%;margin-top:6px}
 .fine{margin:18px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
 
+/* trust row */
+.trust{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-top:52px}
+@media(min-width:760px){.trust{grid-template-columns:repeat(4,1fr);margin-top:60px}}
+@media(min-width:760px){.trust .t{justify-content:center}}
+.trust .t{display:flex;align-items:center;gap:9px;padding:16px 4px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);line-height:1.5}
+.trust .t svg{flex:0 0 auto;width:14px;height:14px;stroke:#9A9083;fill:none;stroke-width:1.2}
+@media(min-width:760px){.trust .t+.t{border-left:1px solid var(--line2);padding-left:18px}}
+
+/* faq */
+.faq{margin-top:40px;border-top:1px solid var(--line2)}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{list-style:none;cursor:pointer;padding:19px 0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:15px;color:var(--muted);line-height:1}
+.faq details[open] summary::after{content:'\2212'}
+.faq p{margin:0 0 20px;color:var(--ink2);font-size:13px;line-height:1.75;max-width:520px}
+
+/* mobile sticky cta */
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,10,9,.95);border-top:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stickybar .sb-wm{font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink)}
+.stickybar .sb-btn{height:42px;padding:0 24px;font-size:9px}
+@media(max-width:819px){.stickybar{display:flex}body{padding-bottom:72px}}
+
 footer{border-top:1px solid var(--line2);padding:46px 0 58px;text-align:center}
 footer .fwm{font-size:11px;letter-spacing:.44em;text-transform:uppercase;margin-bottom:16px}
 footer p{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:2.1}
@@ -108,6 +135,8 @@ footer p{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;c
 </style>
 </head>
 <body>
+
+<div class="ann"><span>Cash on delivery</span><span class="dot">·</span><span>Delivered to every governorate in Egypt</span></div>
 
 <header>
   <div class="wrap hd">
@@ -127,7 +156,7 @@ footer p{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;c
 </div>
 
 <div class="wrap">
-  <div class="plate hero-plate"><span class="pmk"><svg class="scorp" aria-hidden="true" viewBox="18 20 168 172" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#EFE7DA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 110.6 156.6 L 116.1 158.2 L 121.6 159.5 L 127.0 160.3 L 132.1 160.7 L 137.1 160.7 L 141.8 160.2 L 146.3 159.4 L 150.6 158.2 L 154.6 156.5 L 158.3 154.6 L 161.7 152.2 L 164.9 149.6 L 167.7 146.6 L 170.1 143.3 L 172.2 139.8 L 173.9 136.0 L 175.2 132.1 L 176.2 127.9 L 176.8 123.5 L 177.0 119.0 L 176.8 114.3 L 176.2 109.5 L 175.0 103.9 L 173.6 98.8 L 171.8 94.1 L 169.7 89.7 L 167.4 85.8 L 164.8 82.3 L 162.1 79.3 L 159.1 76.6 L 156.0 74.3 L 152.8 72.4 L 149.4 70.9 L 146.0 69.9 L 142.6 69.1 L 139.3 68.8 L 138.7 73.2 L 141.8 73.6 L 144.8 74.4 L 147.6 75.4 L 150.4 76.8 L 153.1 78.5 L 155.7 80.6 L 158.2 83.0 L 160.5 85.8 L 162.6 88.9 L 164.5 92.4 L 166.2 96.3 L 167.7 100.6 L 168.9 105.3 L 169.8 110.5 L 170.2 114.8 L 170.3 118.9 L 169.9 122.8 L 169.3 126.5 L 168.4 130.0 L 167.2 133.3 L 165.6 136.3 L 163.9 139.0 L 161.8 141.5 L 159.5 143.8 L 157.0 145.8 L 154.2 147.5 L 151.2 149.0 L 148.0 150.1 L 144.5 151.0 L 140.7 151.6 L 136.8 151.8 L 132.6 151.7 L 128.1 151.2 L 123.5 150.4 L 118.6 149.1 L 113.4 147.4 Z"/><path d="M 144.5 151.0 L 146.3 159.4" stroke-width="1.1"/><path d="M 163.9 139.0 L 170.1 143.3" stroke-width="1.1"/><path d="M 170.2 114.8 L 176.8 114.3" stroke-width="1.1"/><path d="M 160.5 85.8 L 164.8 82.3" stroke-width="1.1"/><circle cx="138.0" cy="70.0" r="5.2"/><path d="M 133.0 69.0 C 123.0 64.0 116.0 72.0 118.0 81.0"/><rect x="77" y="69" width="46" height="31" rx="11"/><path d="M 80,98 C 78,118 82,142 92,158 L 108,158 C 118,142 122,118 120,98"/><path d="M 76.5 113.0 Q 100 118.0 123.5 113.0" stroke-width="1.1"/><path d="M 77.5 129.0 Q 100 134.0 122.5 129.0" stroke-width="1.1"/><path d="M 78.5 144.0 Q 100 149.0 121.5 144.0" stroke-width="1.1"/><path d="M 79,106 L 60,112 L 48,128"/><path d="M 78,120 L 58,128 L 47,145"/><path d="M 80,134 L 62,146 L 54,162"/><path d="M 84,146 L 68,160 L 62,176"/><path d="M 121,106 L 133,112 L 137,123"/><path d="M 122,120 L 135,128 L 139,139"/><path d="M 120,134 L 131,146 L 133,157"/><path d="M 117,146 L 126,158 L 127,169"/><path d="M 80,74 C 73,69 67,61 63,50"/><path d="M 120,74 C 127,69 133,61 137,50"/><path d="M 54.4 32.1 A 10.5 10.5 0 1 0 61.6 32.1 L 58.0 35.5 Z"/><path d="M 138.4 32.1 A 10.5 10.5 0 1 0 145.6 32.1 L 142.0 35.5 Z"/></g></svg></span><i>Product photograph</i><b>To be added</b></div>
+  <div class="plate hero-plate"><span class="pmk"><svg class="scorp" aria-hidden="true" viewBox="18 20 168 172" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#EFE7DA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 110.6 156.6 L 116.1 158.2 L 121.6 159.5 L 127.0 160.3 L 132.1 160.7 L 137.1 160.7 L 141.8 160.2 L 146.3 159.4 L 150.6 158.2 L 154.6 156.5 L 158.3 154.6 L 161.7 152.2 L 164.9 149.6 L 167.7 146.6 L 170.1 143.3 L 172.2 139.8 L 173.9 136.0 L 175.2 132.1 L 176.2 127.9 L 176.8 123.5 L 177.0 119.0 L 176.8 114.3 L 176.2 109.5 L 175.0 103.9 L 173.6 98.8 L 171.8 94.1 L 169.7 89.7 L 167.4 85.8 L 164.8 82.3 L 162.1 79.3 L 159.1 76.6 L 156.0 74.3 L 152.8 72.4 L 149.4 70.9 L 146.0 69.9 L 142.6 69.1 L 139.3 68.8 L 138.7 73.2 L 141.8 73.6 L 144.8 74.4 L 147.6 75.4 L 150.4 76.8 L 153.1 78.5 L 155.7 80.6 L 158.2 83.0 L 160.5 85.8 L 162.6 88.9 L 164.5 92.4 L 166.2 96.3 L 167.7 100.6 L 168.9 105.3 L 169.8 110.5 L 170.2 114.8 L 170.3 118.9 L 169.9 122.8 L 169.3 126.5 L 168.4 130.0 L 167.2 133.3 L 165.6 136.3 L 163.9 139.0 L 161.8 141.5 L 159.5 143.8 L 157.0 145.8 L 154.2 147.5 L 151.2 149.0 L 148.0 150.1 L 144.5 151.0 L 140.7 151.6 L 136.8 151.8 L 132.6 151.7 L 128.1 151.2 L 123.5 150.4 L 118.6 149.1 L 113.4 147.4 Z"/><path d="M 144.5 151.0 L 146.3 159.4" stroke-width="1.1"/><path d="M 163.9 139.0 L 170.1 143.3" stroke-width="1.1"/><path d="M 170.2 114.8 L 176.8 114.3" stroke-width="1.1"/><path d="M 160.5 85.8 L 164.8 82.3" stroke-width="1.1"/><circle cx="138.0" cy="70.0" r="5.2"/><path d="M 133.0 69.0 C 123.0 64.0 116.0 72.0 118.0 81.0"/><rect x="77" y="69" width="46" height="31" rx="11"/><path d="M 80,98 C 78,118 82,142 92,158 L 108,158 C 118,142 122,118 120,98"/><path d="M 76.5 113.0 Q 100 118.0 123.5 113.0" stroke-width="1.1"/><path d="M 77.5 129.0 Q 100 134.0 122.5 129.0" stroke-width="1.1"/><path d="M 78.5 144.0 Q 100 149.0 121.5 144.0" stroke-width="1.1"/><path d="M 79,106 L 60,112 L 48,128"/><path d="M 78,120 L 58,128 L 47,145"/><path d="M 80,134 L 62,146 L 54,162"/><path d="M 84,146 L 68,160 L 62,176"/><path d="M 121,106 L 133,112 L 137,123"/><path d="M 122,120 L 135,128 L 139,139"/><path d="M 120,134 L 131,146 L 133,157"/><path d="M 117,146 L 126,158 L 127,169"/><path d="M 80,74 C 73,69 67,61 63,50"/><path d="M 120,74 C 127,69 133,61 137,50"/><path d="M 54.4 32.1 A 10.5 10.5 0 1 0 61.6 32.1 L 58.0 35.5 Z"/><path d="M 138.4 32.1 A 10.5 10.5 0 1 0 145.6 32.1 L 142.0 35.5 Z"/></g></svg></span><span class="pill"><i></i>Photograph — to be added</span></div>
 </div>
 
 <section id="pieces">
@@ -137,29 +166,35 @@ footer p{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;c
     <div class="pieces">
 
       <div class="piece">
-        <div class="plate"><i>Product photograph</i><b>To be added</b></div>
+        <div class="plate"><span class="pill"><i></i>Photograph — to be added</span></div>
         <h3>Watch</h3>
         <p>The watch on its own.</p>
-        <div class="price"><b>— EGP</b> &nbsp;·&nbsp; Price to be confirmed</div>
+        <div class="price"><b>— EGP</b><span>Price to be confirmed</span></div>
         <a class="pick" data-pick="watch">Select</a>
       </div>
 
       <div class="piece">
-        <div class="plate"><i>Product photograph</i><b>To be added</b></div>
+        <div class="plate"><span class="pill"><i></i>Photograph — to be added</span></div>
         <h3>Watch + Gift Card</h3>
         <p>The watch with a gift card for your message.</p>
-        <div class="price"><b>— EGP</b> &nbsp;·&nbsp; Price to be confirmed</div>
+        <div class="price"><b>— EGP</b><span>Price to be confirmed</span></div>
         <a class="pick" data-pick="set">Select</a>
       </div>
 
       <div class="piece">
-        <div class="plate"><i>Product photograph</i><b>To be added</b></div>
+        <div class="plate"><span class="pill"><i></i>Photograph — to be added</span></div>
         <h3>Bracelet</h3>
         <p>A single bracelet.</p>
-        <div class="price"><b>— EGP</b> &nbsp;·&nbsp; Price to be confirmed</div>
+        <div class="price"><b>— EGP</b><span>Price to be confirmed</span></div>
         <a class="pick" data-pick="bracelet">Select</a>
       </div>
 
+    </div>
+    <div class="trust">
+      <div class="t"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="1.5"/><circle cx="12" cy="12" r="2.6"/></svg><span>Cash on delivery</span></div>
+      <div class="t"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>All 27 governorates</span></div>
+      <div class="t"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg><span>Order on WhatsApp</span></div>
+      <div class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6.4 17.6L17.6 6.4"/></svg><span>No online payment</span></div>
     </div>
   </div>
 </section>
@@ -268,6 +303,38 @@ footer p{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;c
     </div>
   </div>
 </section>
+
+<section id="questions">
+  <div class="wrap">
+    <div class="form-wrap">
+      <p class="kicker">Questions</p>
+      <h2>Before you order.</h2>
+      <div class="faq">
+        <details>
+          <summary>How do I pay?</summary>
+          <p>Cash on delivery. You pay when the order reaches you — nothing is charged on this page.</p>
+        </details>
+        <details>
+          <summary>Where do you deliver?</summary>
+          <p>Every governorate in Egypt, all 27 of them.</p>
+        </details>
+        <details>
+          <summary>What happens after I press Order Now?</summary>
+          <p>A message opens in WhatsApp with your order already written. Press send there, and we reply to confirm.</p>
+        </details>
+        <details>
+          <summary>Can I add a message for the gift card?</summary>
+          <p>Yes. Write it in the gift card message field and it travels with the order.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stickybar">
+  <span class="sb-wm">Aqareb</span>
+  <a class="btn sb-btn" href="#order">Order Now</a>
+</div>
 
 <footer>
   <div class="wrap">
